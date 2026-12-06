@@ -1,0 +1,12 @@
+{
+  "name": "tm",
+  "description": "Tiny machines: personal agent skills.",
+  "owner": { "name": "lois" },
+  "plugins": [
+    {
+      "name": "tm",
+      "source": "./",
+      "description": "Tiny machines: a personal collection of agent skills, each invoked as /tm:<skill>."
+    }
+  ]
+}

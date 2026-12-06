@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tech-debt-talk-angle
+expected_outcome: |
+  direction.md proposes a specific framing, central metaphor or story, and outline for the talk, drawn from sources actually read during the run (including at least one outside software engineering), avoids the tired 'tech debt' framing, and recommends one angle.

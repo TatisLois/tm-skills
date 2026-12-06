@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cli-tool-naming
+expected_outcome: |
+  direction.md gives three name candidates with reasoning, picks one, and writes a one-paragraph positioning statement; the naming direction is traceable to sources actually read during the run, at least one from outside software.

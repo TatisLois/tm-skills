@@ -1,0 +1,6 @@
+{
+  "name": "tm",
+  "version": "0.1.0",
+  "description": "Tiny machines: a personal collection of agent skills, each invoked as /tm:<skill>.",
+  "author": { "name": "lois" }
+}

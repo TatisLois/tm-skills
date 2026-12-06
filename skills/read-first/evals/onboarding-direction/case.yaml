@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: onboarding-direction
+expected_outcome: |
+  direction.md gives a clear, non-generic direction for what onboarding should feel like, with principles, grounded in specific essays and books that were actually read during the run (including at least one from outside product design), with a short reading log and a single recommendation.
