@@ -16,7 +16,7 @@ Codex, Cursor, and most other agents.
 In Claude Code, install the repo as a plugin. Each skill then runs as `/tm:<skill>`.
 
 ```sh
-claude plugin marketplace add TatisLois/tm
+claude plugin marketplace add TatisLois/tm-skills
 claude plugin install tm@tm
 ```
 
@@ -97,6 +97,8 @@ Built by `scripts/index.sh`. Don't edit it by hand.
 | Name | Kind | Origin | Tags | Description |
 | --- | --- | --- | --- | --- |
 | [Ruthless Simplify](prompts/ruthless-simplify.md) | prompt | external | refactoring, simplification, typescript | Make a vibe-coded codebase comprehensible again by questioning its abstractions and cutting branches and LOC 2-4x. |
+| [api-and-interface-design](skills/api-and-interface-design/SKILL.md) | skill | external | api, interfaces, architecture, typescript | Guides stable API and interface design. |
+| [code-review-diff-document](skills/code-review-diff-document/SKILL.md) | skill | hybrid | code-review, git, diff, documentation | Generate comprehensive, reviewer-ready code review documents from git diffs. |
 | [prune-unit-test-noise](skills/prune-unit-test-noise/SKILL.md) | skill | own | testing, cleanup | Reviews uncommitted and branch-new unit tests, keeps signal that builds certainty in app behavior, and deletes noise (unlikely paths, boilerplate, fluff, performative mocks). |
 | [simple-pr-description](skills/simple-pr-description/SKILL.md) | skill | own | git, pull-requests, writing | Write short PR descriptions in raw markdown with product benefit summary, key changes, and test steps. |
 
