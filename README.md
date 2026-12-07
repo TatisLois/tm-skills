@@ -47,6 +47,7 @@ done
 | [`/tm:action-first`](skills/action-first/SKILL.md) | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. |
 | [`/tm:api-and-interface-design`](skills/api-and-interface-design/SKILL.md) | Guides stable API and interface design. |
 | [`/tm:code-review-diff-document`](skills/code-review-diff-document/SKILL.md) | Generate comprehensive, reviewer-ready code review documents from git diffs. |
+| [`/tm:deslop`](skills/deslop/SKILL.md) | Remove AI-generated code slop and clean up code style |
 | [`/tm:prompts`](skills/prompts/SKILL.md) | Browse, search, recall, copy, run, add, or remove saved prompts from a prompts folder. |
 | [`/tm:prune-unit-test-noise`](skills/prune-unit-test-noise/SKILL.md) | Reviews uncommitted and branch-new unit tests, keeps signal that builds certainty in app behavior, and deletes noise (unlikely paths, boilerplate, fluff, performative mocks). |
 | [`/tm:read-first`](skills/read-first/SKILL.md) | Before committing to a direction on an open-ended creative or strategic question, go read real books and essays first, then propose directions that trace back to that reading. |
