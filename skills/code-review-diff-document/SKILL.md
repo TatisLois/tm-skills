@@ -5,7 +5,7 @@ metadata:
   origin: hybrid
   author: "@ArcBlock"
   source: https://github.com/ArcBlock/agent-skills/commit/a7c18bf243830d0c517a76d51a9fd23948d71ada
-  changes: renamed from diff-review-doc to code-review-diff-document
+  changes: renamed from diff-review-doc to code-review-diff-document; translated to English
   domains: coding
   tags: code-review, git, diff, documentation
 ---
@@ -59,19 +59,19 @@ Generate comprehensive code review documents from git diffs, providing detailed 
 
 **Follow this analysis framework:**
 
-1. **改动概览 (Change Summary)**
+1. **Change Summary**
    - Count files changed, lines added/removed
    - Identify change type (feature/bugfix/refactor/performance/security)
    - List key files with brief descriptions
    - Note dependency or configuration changes
 
-2. **业务流程分析 (Business Flow Analysis)**
+2. **Business Flow Analysis**
    - Explain what functionality is being implemented/changed
    - Map out the complete business flow
    - Show data flow between components
    - Identify all affected modules
 
-3. **关键代码详解 (Key Code Analysis)**
+3. **Key Code Analysis**
    - For each significant file:
      - Show actual diff snippets (use real code from the diff)
      - Explain what the code does and why it changed
@@ -79,7 +79,7 @@ Generate comprehensive code review documents from git diffs, providing detailed 
    - Prioritize backend files and large changes (>200 lines)
    - Include file paths with line numbers for reference
 
-4. **风险评估 (Risk Assessment)**
+4. **Risk Assessment**
    - Categorize risks as High/Medium/Low
    - Identify breaking changes, security concerns, performance impacts
    - Suggest mitigation measures
@@ -89,11 +89,11 @@ Generate comprehensive code review documents from git diffs, providing detailed 
 
 **Consult `references/review-checklist.md` for comprehensive evaluation criteria:**
 
-- **代码质量 (Code Quality)**: Readability, complexity, best practices
-- **架构设计 (Architecture)**: Modularity, coupling, extensibility, data flow
-- **功能验证 (Functionality)**: Business logic, error handling, data consistency
-- **安全性 (Security)**: Input validation, authentication, data protection (if applicable)
-- **性能 (Performance)**: Database queries, resource usage, caching (if applicable)
+- **Code Quality**: Readability, complexity, best practices
+- **Architecture**: Modularity, coupling, extensibility, data flow
+- **Functionality**: Business logic, error handling, data consistency
+- **Security**: Input validation, authentication, data protection (if applicable)
+- **Performance**: Database queries, resource usage, caching (if applicable)
 
 **For each category:**
 - Give a rating (1-5 stars)

@@ -3,133 +3,133 @@
 ## Anti-Patterns
 
 ### 1. God Object / God Class
-**识别标志：**
-- 单个类/模块超过 500 行
-- 类拥有过多职责（>5个不相关的方法）
-- 被大量其他模块依赖
+**Warning signs:**
+- A single class/module exceeds 500 lines
+- The class has too many responsibilities (>5 unrelated methods)
+- Many other modules depend on it
 
-**风险：**
-- 难以维护和测试
-- 高耦合，牵一发动全身
+**Risks:**
+- Hard to maintain and test
+- High coupling: touching one part affects everything
 
 ### 2. Magic Numbers / Strings
-**识别标志：**
+**Warning signs:**
 ```javascript
 if (status === 1) { ... }
 if (type === "USER_LOGIN") { ... }
 setTimeout(callback, 5000)
 ```
 
-**建议：**
-- 使用命名常量
-- 提取到配置文件
+**Recommendations:**
+- Use named constants
+- Extract into a config file
 
 ### 3. Deep Nesting
-**识别标志：**
-- 嵌套层级 >3
-- 难以一眼看懂的条件判断
+**Warning signs:**
+- Nesting depth >3
+- Conditionals that are hard to understand at a glance
 
-**建议：**
-- 提前返回（early return）
-- 提取子函数
-- 使用策略模式
+**Recommendations:**
+- Return early (early return)
+- Extract helper functions
+- Use the strategy pattern
 
 ### 4. Copy-Paste Code
-**识别标志：**
-- 多处几乎相同的代码块
-- 只有少量参数不同
+**Warning signs:**
+- Several nearly identical code blocks
+- Only a few parameters differ
 
-**建议：**
-- 提取公共函数
-- 使用配置驱动
+**Recommendations:**
+- Extract a shared function
+- Use a config-driven approach
 
 ### 5. Shotgun Surgery
-**识别标志：**
-- 一个小改动需要修改多个文件
-- 相关逻辑分散在各处
+**Warning signs:**
+- One small change requires modifying many files
+- Related logic is scattered everywhere
 
-**风险：**
-- 容易遗漏修改点
-- 增加出错概率
+**Risks:**
+- Easy to miss a place that needs changing
+- Higher chance of introducing errors
 
 ## Security Patterns
 
 ### 1. SQL Injection
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 危险
+// ❌ Dangerous
 const query = `SELECT * FROM users WHERE id = ${userId}`
 db.query(query)
 
-// ❌ 危险
+// ❌ Dangerous
 db.query("SELECT * FROM users WHERE name = '" + userName + "'")
 ```
 
-**安全模式：**
+**Safe patterns:**
 ```javascript
-// ✅ 安全
+// ✅ Safe
 db.query('SELECT * FROM users WHERE id = ?', [userId])
 
-// ✅ 安全
+// ✅ Safe
 db.query('SELECT * FROM users WHERE name = :name', { name: userName })
 ```
 
 ### 2. XSS (Cross-Site Scripting)
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 危险
+// ❌ Dangerous
 element.innerHTML = userInput
 
-// ❌ 危险
+// ❌ Dangerous
 eval(userInput)
 
-// ❌ 危险 (React)
+// ❌ Dangerous (React)
 <div dangerouslySetInnerHTML={{__html: userInput}} />
 ```
 
-**安全模式：**
+**Safe patterns:**
 ```javascript
-// ✅ 安全
+// ✅ Safe
 element.textContent = userInput
 
-// ✅ 安全 (React)
+// ✅ Safe (React)
 <div>{userInput}</div>
 
-// ✅ 如需 HTML，使用 sanitizer
+// ✅ If HTML is needed, use a sanitizer
 import DOMPurify from 'dompurify'
 element.innerHTML = DOMPurify.sanitize(userInput)
 ```
 
 ### 3. Hardcoded Secrets
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 危险
+// ❌ Dangerous
 const API_KEY = "sk_live_abc123xyz"
 const DB_PASSWORD = "admin123"
 const JWT_SECRET = "my-secret-key"
 ```
 
-**安全模式：**
+**Safe patterns:**
 ```javascript
-// ✅ 安全
+// ✅ Safe
 const API_KEY = process.env.API_KEY
 const DB_PASSWORD = process.env.DB_PASSWORD
 const JWT_SECRET = process.env.JWT_SECRET
 ```
 
 ### 4. Insufficient Input Validation
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 不足
+// ❌ Insufficient
 app.post('/api/user', (req, res) => {
   const user = req.body
-  db.insert(user)  // 直接插入未验证的数据
+  db.insert(user)  // Inserts unvalidated data directly
 })
 ```
 
-**安全模式：**
+**Safe patterns:**
 ```javascript
-// ✅ 完整验证
+// ✅ Complete validation
 app.post('/api/user', (req, res) => {
   const schema = Joi.object({
     username: Joi.string().alphanum().min(3).max(30).required(),
@@ -147,52 +147,52 @@ app.post('/api/user', (req, res) => {
 ## Performance Patterns
 
 ### 1. N+1 Query Problem
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ N+1 查询
+// ❌ N+1 queries
 const users = await db.query('SELECT * FROM users')
 for (const user of users) {
   user.posts = await db.query('SELECT * FROM posts WHERE user_id = ?', [user.id])
 }
 ```
 
-**优化模式：**
+**Optimized patterns:**
 ```javascript
-// ✅ JOIN 或批量查询
+// ✅ JOIN or batch query
 const users = await db.query(`
   SELECT u.*, p.*
   FROM users u
   LEFT JOIN posts p ON u.id = p.user_id
 `)
 
-// ✅ 或使用 ORM 的 eager loading
+// ✅ Or use the ORM's eager loading
 const users = await User.findAll({ include: [Post] })
 ```
 
 ### 2. Inefficient Loops
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 每次循环都查询
+// ❌ Queries on every iteration
 for (let i = 0; i < items.length; i++) {
-  const config = getConfig()  // 重复获取
+  const config = getConfig()  // Fetched repeatedly
   processItem(items[i], config)
 }
 
-// ❌ 重复计算
-for (let i = 0; i < array.length; i++) {  // length 每次都计算
+// ❌ Repeated computation
+for (let i = 0; i < array.length; i++) {  // length is computed every time
   // ...
 }
 ```
 
-**优化模式：**
+**Optimized patterns:**
 ```javascript
-// ✅ 提取到循环外
+// ✅ Move it outside the loop
 const config = getConfig()
 for (const item of items) {
   processItem(item, config)
 }
 
-// ✅ 缓存长度
+// ✅ Cache the length
 const len = array.length
 for (let i = 0; i < len; i++) {
   // ...
@@ -200,46 +200,46 @@ for (let i = 0; i < len; i++) {
 ```
 
 ### 3. Memory Leaks
-**常见场景：**
+**Common scenarios:**
 ```javascript
-// ❌ 事件监听器未清理
+// ❌ Event listener not cleaned up
 useEffect(() => {
   window.addEventListener('resize', handleResize)
-  // 缺少清理函数
+  // Missing cleanup function
 }, [])
 
-// ❌ 定时器未清理
+// ❌ Timer not cleaned up
 useEffect(() => {
   const timer = setInterval(update, 1000)
-  // 缺少清理
+  // Missing cleanup
 }, [])
 
-// ❌ 闭包持有大对象引用
+// ❌ Closure holds a reference to a large object
 function createHandler() {
-  const largeData = fetchLargeData()  // 大对象
+  const largeData = fetchLargeData()  // Large object
   return () => {
-    console.log(largeData.length)  // 闭包持有引用
+    console.log(largeData.length)  // Closure holds the reference
   }
 }
 ```
 
-**正确模式：**
+**Correct patterns:**
 ```javascript
-// ✅ 清理事件监听器
+// ✅ Clean up the event listener
 useEffect(() => {
   window.addEventListener('resize', handleResize)
   return () => window.removeEventListener('resize', handleResize)
 }, [])
 
-// ✅ 清理定时器
+// ✅ Clean up the timer
 useEffect(() => {
   const timer = setInterval(update, 1000)
   return () => clearInterval(timer)
 }, [])
 
-// ✅ 避免不必要的闭包引用
+// ✅ Avoid unnecessary closure references
 function createHandler() {
-  const length = fetchLargeData().length  // 只保留需要的值
+  const length = fetchLargeData().length  // Keep only the value you need
   return () => {
     console.log(length)
   }
@@ -247,30 +247,30 @@ function createHandler() {
 ```
 
 ### 4. Synchronous Heavy Operations
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 阻塞主线程
+// ❌ Blocks the main thread
 const data = fs.readFileSync('large-file.json')
-const result = JSON.parse(data)  // 大文件解析
+const result = JSON.parse(data)  // Parsing a large file
 
-// ❌ 同步大量计算
+// ❌ Heavy synchronous computation
 for (let i = 0; i < 1000000; i++) {
   heavyComputation(i)
 }
 ```
 
-**优化模式：**
+**Optimized patterns:**
 ```javascript
-// ✅ 异步处理
+// ✅ Asynchronous processing
 const data = await fs.promises.readFile('large-file.json')
 const result = JSON.parse(data)
 
-// ✅ 分批处理
+// ✅ Batch processing
 async function processInBatches(items, batchSize = 100) {
   for (let i = 0; i < items.length; i += batchSize) {
     const batch = items.slice(i, i + batchSize)
     await Promise.all(batch.map(item => heavyComputation(item)))
-    await new Promise(resolve => setTimeout(resolve, 0))  // 让出主线程
+    await new Promise(resolve => setTimeout(resolve, 0))  // Yield the main thread
   }
 }
 ```
@@ -278,29 +278,29 @@ async function processInBatches(items, batchSize = 100) {
 ## Architecture Patterns
 
 ### 1. Circular Dependencies
-**识别标志：**
+**Warning signs:**
 ```
 A imports B
 B imports C
-C imports A  // 循环依赖
+C imports A  // Circular dependency
 ```
 
-**风险：**
-- 模块加载问题
-- 难以测试和维护
+**Risks:**
+- Module loading problems
+- Hard to test and maintain
 
-**解决方案：**
-- 提取共享接口
-- 使用依赖注入
-- 重新设计模块边界
+**Solutions:**
+- Extract a shared interface
+- Use dependency injection
+- Redesign module boundaries
 
 ### 2. Tight Coupling
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 紧耦合
+// ❌ Tight coupling
 class OrderService {
   createOrder(data) {
-    // 直接依赖具体实现
+    // Depends directly on concrete implementations
     const db = new MySQLDatabase()
     const payment = new StripePayment()
     const email = new SendGridEmail()
@@ -312,9 +312,9 @@ class OrderService {
 }
 ```
 
-**松耦合模式：**
+**Loose coupling patterns:**
 ```javascript
-// ✅ 依赖注入
+// ✅ Dependency injection
 class OrderService {
   constructor(database, paymentService, emailService) {
     this.db = database
@@ -331,50 +331,50 @@ class OrderService {
 ```
 
 ### 3. Missing Abstraction
-**识别标志：**
-- 直接操作底层实现细节
-- 重复的数据转换逻辑
-- 跨层级调用
+**Warning signs:**
+- Directly manipulating low-level implementation details
+- Repeated data transformation logic
+- Calls that skip across layers
 
-**建议：**
-- 引入适配器层
-- 创建领域模型
-- 使用仓储模式
+**Recommendations:**
+- Introduce an adapter layer
+- Create domain models
+- Use the repository pattern
 
 ### 4. Premature Optimization
-**识别标志：**
-- 复杂的优化代码但无性能问题
-- 过度抽象但只有一个实现
-- 复杂的缓存策略但数据很少变化
+**Warning signs:**
+- Complex optimization code without any performance problem
+- Heavy abstraction with only one implementation
+- Complex caching strategy for data that rarely changes
 
-**原则：**
-- 先保证正确性
-- 测量后再优化
-- 权衡复杂度与收益
+**Principles:**
+- Ensure correctness first
+- Measure before optimizing
+- Weigh complexity against benefit
 
 ## Reliability Patterns
 
 ### 1. Missing Error Handling
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 无错误处理
+// ❌ No error handling
 async function fetchUserData(id) {
   const response = await fetch(`/api/users/${id}`)
   const data = await response.json()
   return data.user
 }
 
-// ❌ 吞掉错误
+// ❌ Swallowing errors
 try {
   riskyOperation()
 } catch (e) {
-  // 空的 catch 块
+  // Empty catch block
 }
 ```
 
-**正确模式：**
+**Correct patterns:**
 ```javascript
-// ✅ 完整错误处理
+// ✅ Complete error handling
 async function fetchUserData(id) {
   try {
     const response = await fetch(`/api/users/${id}`)
@@ -396,7 +396,7 @@ async function fetchUserData(id) {
   }
 }
 
-// ✅ 有意义的错误处理
+// ✅ Meaningful error handling
 try {
   riskyOperation()
 } catch (e) {
@@ -407,27 +407,27 @@ try {
 ```
 
 ### 2. Race Conditions
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 竞态条件
+// ❌ Race condition
 let counter = 0
 
 async function increment() {
   const current = counter
   await delay(100)
-  counter = current + 1  // 可能被其他调用覆盖
+  counter = current + 1  // May be overwritten by another call
 }
 
-// ❌ 状态不一致
+// ❌ Inconsistent state
 if (this.isLoading) return
 this.isLoading = true
-await fetchData()  // 如果在这期间再次调用，状态会错乱
+await fetchData()  // If called again in the meantime, the state gets corrupted
 this.isLoading = false
 ```
 
-**安全模式：**
+**Safe patterns:**
 ```javascript
-// ✅ 使用原子操作
+// ✅ Use atomic operations
 let counter = 0
 const lock = new Mutex()
 
@@ -440,11 +440,11 @@ async function increment() {
   }
 }
 
-// ✅ 防抖或请求取消
+// ✅ Debounce or cancel requests
 let currentRequest = null
 
 async function fetchData() {
-  // 取消之前的请求
+  // Cancel the previous request
   if (currentRequest) {
     currentRequest.cancel()
   }
@@ -461,50 +461,50 @@ async function fetchData() {
 ```
 
 ### 3. Resource Leaks
-**常见场景：**
-- 数据库连接未关闭
-- 文件句柄未释放
-- 事件监听器未移除
-- 定时器未清理
+**Common scenarios:**
+- Database connections not closed
+- File handles not released
+- Event listeners not removed
+- Timers not cleared
 
-**检查点：**
-- 每个 `open()` 是否有对应的 `close()`？
-- 每个 `addEventListener()` 是否有对应的 `removeEventListener()`？
-- 每个 `setInterval()` 是否有对应的 `clearInterval()`？
-- 异常情况下资源是否正确释放？
+**Checkpoints:**
+- Does every `open()` have a matching `close()`?
+- Does every `addEventListener()` have a matching `removeEventListener()`?
+- Does every `setInterval()` have a matching `clearInterval()`?
+- Are resources released correctly when an exception occurs?
 
 ## Testing Patterns
 
 ### 1. Flaky Tests
-**识别标志：**
-- 时而通过时而失败
-- 依赖执行顺序
-- 依赖外部状态或时间
+**Warning signs:**
+- Sometimes passes, sometimes fails
+- Depends on execution order
+- Depends on external state or time
 
-**常见原因：**
-- 异步操作未等待
-- 共享状态污染
-- 时间依赖（Date.now()）
-- 网络请求依赖
+**Common causes:**
+- Async operations not awaited
+- Shared state pollution
+- Time dependence (Date.now())
+- Dependence on network requests
 
 ### 2. Weak Assertions
-**危险模式：**
+**Dangerous patterns:**
 ```javascript
-// ❌ 太宽泛
+// ❌ Too broad
 expect(result).toBeTruthy()
 expect(array.length).toBeGreaterThan(0)
 
-// ❌ 不检查重要属性
-expect(user).toBeDefined()  // 但不检查具体内容
+// ❌ Doesn't check important properties
+expect(user).toBeDefined()  // But doesn't check the actual contents
 ```
 
-**强断言：**
+**Strong assertions:**
 ```javascript
-// ✅ 精确断言
+// ✅ Precise assertions
 expect(result).toBe(true)
 expect(array).toHaveLength(3)
 
-// ✅ 检查具体值
+// ✅ Check specific values
 expect(user).toEqual({
   id: 1,
   name: 'John',
@@ -513,34 +513,34 @@ expect(user).toEqual({
 ```
 
 ### 3. Missing Edge Cases
-**应该测试的场景：**
-- 空值（null, undefined, "", [], {}）
-- 边界值（0, -1, MAX_INT）
-- 特殊字符（emoji, HTML, SQL）
-- 大数据量
-- 并发情况
-- 网络失败
-- 权限不足
+**Scenarios that should be tested:**
+- Empty values (null, undefined, "", [], {})
+- Boundary values (0, -1, MAX_INT)
+- Special characters (emoji, HTML, SQL)
+- Large data volumes
+- Concurrency
+- Network failures
+- Insufficient permissions
 
 ## Large File Changes
 
-### 需要特别关注的大文件改动
+### Large File Changes That Need Special Attention
 
-**警示标志：**
-- 单文件改动 >200 行
-- 新文件 >500 行
-- 核心业务逻辑文件的大规模改动
+**Warning signs:**
+- A single file changes by >200 lines
+- A new file >500 lines
+- Large-scale changes to core business logic files
 
-**重点检查：**
-1. **改动原因** - 是否必要？是否可以分步进行？
-2. **向后兼容** - 是否影响现有功能？
-3. **测试覆盖** - 大改动是否有对应测试？
-4. **文档更新** - API 变更是否更新文档？
-5. **性能影响** - 是否引入性能问题？
+**Key checks:**
+1. **Reason for the change** - Is it necessary? Could it be done in steps?
+2. **Backward compatibility** - Does it affect existing functionality?
+3. **Test coverage** - Do large changes have matching tests?
+4. **Documentation updates** - Are API changes reflected in the docs?
+5. **Performance impact** - Does it introduce performance problems?
 
-**后端文件特别关注：**
-- 数据库操作变更
-- API 接口变更
-- 权限逻辑变更
-- 配置文件变更
-- 第三方服务集成
+**Backend files need special attention for:**
+- Database operation changes
+- API interface changes
+- Permission logic changes
+- Config file changes
+- Third-party service integrations

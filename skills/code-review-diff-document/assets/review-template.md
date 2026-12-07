@@ -1,304 +1,304 @@
 # Code Review Document
 
-## 📋 改动概览 (Change Summary)
+## 📋 Change Summary
 
-**变更类型：** [Feature/Bugfix/Refactor/Performance/Security]
+**Change Type:** [Feature/Bugfix/Refactor/Performance/Security]
 
-**影响范围：**
-- 修改文件数：X 个
-- 新增文件数：X 个
-- 删除文件数：X 个
-- 代码行变更：+XXX -XXX
+**Scope of Impact:**
+- Files modified: X
+- Files added: X
+- Files deleted: X
+- Lines changed: +XXX -XXX
 
-**关键文件：**
-- `path/to/file1.js` - 简要说明
-- `path/to/file2.py` - 简要说明
+**Key Files:**
+- `path/to/file1.js` - Brief description
+- `path/to/file2.py` - Brief description
 
-**依赖变更：**
-- [ ] 新增依赖
-- [ ] 更新依赖
-- [ ] 配置变更
-
----
-
-## 🔄 业务流程分析 (Business Flow Analysis)
-
-### 功能描述
-[简要描述本次改动要实现的功能或解决的问题]
-
-### 业务流程
-```
-用户操作 → 前端处理 → API调用 → 后端逻辑 → 数据库操作 → 返回响应
-```
-
-**详细流程：**
-1. **步骤1：** [描述]
-   - 涉及组件/模块：
-   - 数据流：
-
-2. **步骤2：** [描述]
-   - 涉及组件/模块：
-   - 数据流：
-
-3. **步骤3：** [描述]
-   - 涉及组件/模块：
-   - 数据流：
-
-### 数据流图
-```
-[输入数据] → [处理过程] → [输出数据]
-```
+**Dependency Changes:**
+- [ ] New dependencies
+- [ ] Updated dependencies
+- [ ] Configuration changes
 
 ---
 
-## 🔍 关键代码详解 (Key Code Analysis)
+## 🔄 Business Flow Analysis
 
-### 1. `文件路径1`
+### Feature Description
+[Briefly describe the feature this change implements or the problem it solves]
 
-**改动类型：** [新增/修改/删除]
-**改动行数：** +XXX -XXX
+### Business Flow
+```
+User Action → Frontend Processing → API Call → Backend Logic → Database Operation → Response Returned
+```
 
-#### 改动内容
+**Detailed Flow:**
+1. **Step 1:** [Description]
+   - Components/modules involved:
+   - Data flow:
+
+2. **Step 2:** [Description]
+   - Components/modules involved:
+   - Data flow:
+
+3. **Step 3:** [Description]
+   - Components/modules involved:
+   - Data flow:
+
+### Data Flow Diagram
+```
+[Input Data] → [Processing] → [Output Data]
+```
+
+---
+
+## 🔍 Key Code Analysis
+
+### 1. `File Path 1`
+
+**Change Type:** [Added/Modified/Deleted]
+**Lines Changed:** +XXX -XXX
+
+#### Changes
 ```diff
-- 删除的代码
-+ 新增的代码
+- Removed code
++ Added code
 ```
 
-#### 代码说明
-[解释这段代码的作用、实现逻辑、为什么这样改]
+#### Code Explanation
+[Explain what this code does, how it is implemented, and why it was changed this way]
 
-#### 关注点
-- [ ] **逻辑正确性：** [说明]
-- [ ] **边界处理：** [说明]
-- [ ] **错误处理：** [说明]
-- [ ] **性能影响：** [说明]
+#### Points of Attention
+- [ ] **Logic Correctness:** [Explanation]
+- [ ] **Edge Case Handling:** [Explanation]
+- [ ] **Error Handling:** [Explanation]
+- [ ] **Performance Impact:** [Explanation]
 
 ---
 
-### 2. `文件路径2`
+### 2. `File Path 2`
 
-**改动类型：** [新增/修改/删除]
-**改动行数：** +XXX -XXX
+**Change Type:** [Added/Modified/Deleted]
+**Lines Changed:** +XXX -XXX
 
-#### 改动内容
+#### Changes
 ```diff
-- 删除的代码
-+ 新增的代码
+- Removed code
++ Added code
 ```
 
-#### 代码说明
-[解释这段代码的作用、实现逻辑、为什么这样改]
+#### Code Explanation
+[Explain what this code does, how it is implemented, and why it was changed this way]
 
-#### 关注点
-- [ ] **逻辑正确性：** [说明]
-- [ ] **边界处理：** [说明]
-- [ ] **错误处理：** [说明]
-- [ ] **性能影响：** [说明]
-
----
-
-### 3. `文件路径3`
-
-[继续添加其他关键文件的分析...]
+#### Points of Attention
+- [ ] **Logic Correctness:** [Explanation]
+- [ ] **Edge Case Handling:** [Explanation]
+- [ ] **Error Handling:** [Explanation]
+- [ ] **Performance Impact:** [Explanation]
 
 ---
 
-## ⚠️ 风险评估 (Risk Assessment)
+### 3. `File Path 3`
 
-### 高风险项 (High Risk)
-- [ ] **[风险描述]**
-  - **影响范围：** [说明]
-  - **潜在问题：** [说明]
-  - **建议措施：** [说明]
-
-### 中风险项 (Medium Risk)
-- [ ] **[风险描述]**
-  - **影响范围：** [说明]
-  - **潜在问题：** [说明]
-  - **建议措施：** [说明]
-
-### 低风险项 (Low Risk)
-- [ ] **[风险描述]**
-  - **说明：** [说明]
+[Continue adding analysis for other key files...]
 
 ---
 
-## 🎯 重点关注 (Focus Areas)
+## ⚠️ Risk Assessment
 
-### 大文件改动
-> **标准：** 单文件 >200 行或核心业务逻辑文件
+### High Risk
+- [ ] **[Risk Description]**
+  - **Scope of Impact:** [Explanation]
+  - **Potential Issues:** [Explanation]
+  - **Recommended Actions:** [Explanation]
 
-#### `文件名` (±XXX 行)
-- **改动原因：** [说明]
-- **主要变更：** [说明]
-- **测试情况：** [说明]
-- **建议：** [说明]
+### Medium Risk
+- [ ] **[Risk Description]**
+  - **Scope of Impact:** [Explanation]
+  - **Potential Issues:** [Explanation]
+  - **Recommended Actions:** [Explanation]
 
-### 后端关键改动
-> **特别关注：** API变更、数据库操作、权限逻辑、第三方集成
-
-#### API 变更
-- [ ] 接口路径变更
-- [ ] 请求参数变更
-- [ ] 响应格式变更
-- [ ] 错误码变更
-
-#### 数据库操作
-- [ ] Schema 变更
-- [ ] 查询优化
-- [ ] 索引变更
-- [ ] 迁移脚本
-
-#### 权限逻辑
-- [ ] 权限校验变更
-- [ ] 角色定义变更
-- [ ] 访问控制变更
+### Low Risk
+- [ ] **[Risk Description]**
+  - **Notes:** [Explanation]
 
 ---
 
-## ✅ Review 建议 (Review Recommendations)
+## 🎯 Focus Areas
 
-### 代码质量 (Code Quality)
-**评分：** ⭐⭐⭐⭐☆ (X/5)
+### Large File Changes
+> **Criteria:** More than 200 lines in a single file, or a core business logic file
 
-**优点：**
-- ✅ [列出好的实践]
-- ✅ [列出好的实践]
+#### `File Name` (±XXX lines)
+- **Reason for Change:** [Explanation]
+- **Main Changes:** [Explanation]
+- **Testing Status:** [Explanation]
+- **Recommendation:** [Explanation]
 
-**需要改进：**
-- ⚠️ [列出需要改进的地方]
-- ⚠️ [列出需要改进的地方]
+### Key Backend Changes
+> **Special Attention:** API changes, database operations, permission logic, third-party integrations
 
-**建议：**
-- 💡 [具体的改进建议]
-- 💡 [具体的改进建议]
+#### API Changes
+- [ ] Endpoint path changes
+- [ ] Request parameter changes
+- [ ] Response format changes
+- [ ] Error code changes
 
----
+#### Database Operations
+- [ ] Schema changes
+- [ ] Query optimization
+- [ ] Index changes
+- [ ] Migration scripts
 
-### 架构设计 (Architecture)
-**评分：** ⭐⭐⭐⭐☆ (X/5)
-
-**优点：**
-- ✅ [列出好的设计]
-- ✅ [列出好的设计]
-
-**需要改进：**
-- ⚠️ [列出设计问题]
-- ⚠️ [列出设计问题]
-
-**建议：**
-- 💡 [具体的改进建议]
-- 💡 [具体的改进建议]
+#### Permission Logic
+- [ ] Permission check changes
+- [ ] Role definition changes
+- [ ] Access control changes
 
 ---
 
-### 功能验证 (Functionality)
-**评分：** ⭐⭐⭐⭐☆ (X/5)
+## ✅ Review Recommendations
 
-**已验证：**
-- ✅ [功能点1]
-- ✅ [功能点2]
+### Code Quality
+**Rating:** ⭐⭐⭐⭐☆ (X/5)
 
-**需要验证：**
-- ❓ [需要测试的场景1]
-- ❓ [需要测试的场景2]
+**Strengths:**
+- ✅ [List good practices]
+- ✅ [List good practices]
 
-**建议：**
-- 💡 [测试建议]
-- 💡 [测试建议]
+**Needs Improvement:**
+- ⚠️ [List areas that need improvement]
+- ⚠️ [List areas that need improvement]
 
----
-
-### 安全性 (Security)
-**评分：** ⭐⭐⭐⭐☆ (X/5)
-
-**安全措施：**
-- ✅ [已实现的安全措施]
-- ✅ [已实现的安全措施]
-
-**潜在风险：**
-- 🔒 [安全风险1]
-- 🔒 [安全风险2]
-
-**建议：**
-- 💡 [安全加固建议]
-- 💡 [安全加固建议]
+**Suggestions:**
+- 💡 [Specific improvement suggestion]
+- 💡 [Specific improvement suggestion]
 
 ---
 
-### 性能 (Performance)
-**评分：** ⭐⭐⭐⭐☆ (X/5)
+### Architecture
+**Rating:** ⭐⭐⭐⭐☆ (X/5)
 
-**性能优化：**
-- ✅ [已实现的优化]
-- ✅ [已实现的优化]
+**Strengths:**
+- ✅ [List good design choices]
+- ✅ [List good design choices]
 
-**潜在问题：**
-- ⚡ [性能问题1]
-- ⚡ [性能问题2]
+**Needs Improvement:**
+- ⚠️ [List design issues]
+- ⚠️ [List design issues]
 
-**建议：**
-- 💡 [性能优化建议]
-- 💡 [性能优化建议]
-
----
-
-## 📝 总体评价 (Overall Assessment)
-
-### 综合评分
-**总分：** ⭐⭐⭐⭐☆ (X/5)
-
-### 核心优点
-1. [总结主要优点]
-2. [总结主要优点]
-3. [总结主要优点]
-
-### 主要问题
-1. [总结主要问题]
-2. [总结主要问题]
-3. [总结主要问题]
-
-### 最终建议
-- **Must Fix (必须修复)：**
-  - [ ] [关键问题1]
-  - [ ] [关键问题2]
-
-- **Should Fix (建议修复)：**
-  - [ ] [重要问题1]
-  - [ ] [重要问题2]
-
-- **Nice to Have (可选改进)：**
-  - [ ] [优化建议1]
-  - [ ] [优化建议2]
-
-### 是否建议合并
-- [ ] ✅ **批准合并** - 代码质量良好，可以合并
-- [ ] ⚠️ **条件批准** - 修复关键问题后可以合并
-- [ ] ❌ **需要修改** - 存在重大问题，需要重新审查
+**Suggestions:**
+- 💡 [Specific improvement suggestion]
+- 💡 [Specific improvement suggestion]
 
 ---
 
-## 📚 附加信息 (Additional Information)
+### Functionality
+**Rating:** ⭐⭐⭐⭐☆ (X/5)
 
-### 测试覆盖
-- 单元测试：[说明]
-- 集成测试：[说明]
-- E2E 测试：[说明]
+**Verified:**
+- ✅ [Feature point 1]
+- ✅ [Feature point 2]
 
-### 文档更新
-- [ ] API 文档
-- [ ] 用户手册
-- [ ] 开发文档
-- [ ] 变更日志
+**Needs Verification:**
+- ❓ [Scenario to test 1]
+- ❓ [Scenario to test 2]
 
-### 部署注意事项
-- [ ] 配置变更
-- [ ] 数据迁移
-- [ ] 服务重启
-- [ ] 回滚方案
+**Suggestions:**
+- 💡 [Testing suggestion]
+- 💡 [Testing suggestion]
 
 ---
 
-**生成时间：** YYYY-MM-DD HH:mm:ss
-**审查人：** Code Review Assistant
-**版本：** 1.0
+### Security
+**Rating:** ⭐⭐⭐⭐☆ (X/5)
+
+**Security Measures:**
+- ✅ [Security measure implemented]
+- ✅ [Security measure implemented]
+
+**Potential Risks:**
+- 🔒 [Security risk 1]
+- 🔒 [Security risk 2]
+
+**Suggestions:**
+- 💡 [Security hardening suggestion]
+- 💡 [Security hardening suggestion]
+
+---
+
+### Performance
+**Rating:** ⭐⭐⭐⭐☆ (X/5)
+
+**Performance Optimizations:**
+- ✅ [Optimization implemented]
+- ✅ [Optimization implemented]
+
+**Potential Issues:**
+- ⚡ [Performance issue 1]
+- ⚡ [Performance issue 2]
+
+**Suggestions:**
+- 💡 [Performance optimization suggestion]
+- 💡 [Performance optimization suggestion]
+
+---
+
+## 📝 Overall Assessment
+
+### Overall Rating
+**Total Score:** ⭐⭐⭐⭐☆ (X/5)
+
+### Key Strengths
+1. [Summarize main strength]
+2. [Summarize main strength]
+3. [Summarize main strength]
+
+### Main Issues
+1. [Summarize main issue]
+2. [Summarize main issue]
+3. [Summarize main issue]
+
+### Final Recommendations
+- **Must Fix:**
+  - [ ] [Critical issue 1]
+  - [ ] [Critical issue 2]
+
+- **Should Fix:**
+  - [ ] [Important issue 1]
+  - [ ] [Important issue 2]
+
+- **Nice to Have:**
+  - [ ] [Optimization suggestion 1]
+  - [ ] [Optimization suggestion 2]
+
+### Merge Recommendation
+- [ ] ✅ **Approve** - Code quality is good, ready to merge
+- [ ] ⚠️ **Conditional Approval** - Can be merged after critical issues are fixed
+- [ ] ❌ **Changes Required** - Major issues found, needs another review
+
+---
+
+## 📚 Additional Information
+
+### Test Coverage
+- Unit tests: [Explanation]
+- Integration tests: [Explanation]
+- E2E tests: [Explanation]
+
+### Documentation Updates
+- [ ] API documentation
+- [ ] User manual
+- [ ] Developer documentation
+- [ ] Changelog
+
+### Deployment Notes
+- [ ] Configuration changes
+- [ ] Data migration
+- [ ] Service restart
+- [ ] Rollback plan
+
+---
+
+**Generated At:** YYYY-MM-DD HH:mm:ss
+**Reviewer:** Code Review Assistant
+**Version:** 1.0
